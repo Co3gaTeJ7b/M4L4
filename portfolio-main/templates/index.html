@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="stylesheet" href="../static/css/style.css" />
+    <title>Портфолио</title>
+  </head>
+  <body>
+    <header class="header">
+      <nav class="header__nav main-nav">
+        <ul class="main-nav__list main-list">
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#home">HOME</a>
+          </li>
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#about">ABOUT</a>
+          </li>
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#skills">MY SKILLS</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="main">
+      <!-- Секция превью -->
+      <section class="main__home home" id="home">
+        <h1 class="home__title">NAME SURNAME</h1>
+        <p class="home__subtitle">WEB-DEVELOPER, PYTHON PROGRAMMER</p>
+      </section>
+      <!-- Секция с рассказом о себе -->
+      <section class="main__about about" id="about">
+        <h2 class="about__title">ABOUT ME</h2>
+        <div class="about__info info-block">
+          <p class="info-block__text">
+            Меня зовут Максим. Мне 10 лет. 
+            Я люблю программировать, играть в  шахматы и в мобильные игры, занимаюсь Каратэ, люблю кушать (сладкое конечно).
+            Я достаточно хорошо шучу, но настроение и отношение к человеку у меня не постоянное, в зависимости от погоды, ситуации или от разнообразия мира.
+          </p>
+          <img
+            class="info-block__img"
+            src="https://cs12.pikabu.ru/post_img/2019/04/15/9/1555339015135017638.jpg"
+            alt="me"
+            width="250"
+            height="250"
+          />
+        </div>
+      </section>
+      <!-- Секция со скиллами -->
+      <section class="main__skills skills" id="skills">
+        <h2 class="skills__title">MY SKILLS</h2>
+        <form action="/" method="POST">
+          <ul class="skills__list skills-list">
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="../static/img/python.png"
+                alt="python"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">Skill info</span>
+              <input class="skill__button" type="submit" name="button_python" value="SHOW PROJECT">
+            </li>
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="../static/img/telegramm.png"
+                alt="discord"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">Skill info</span>
+              <input class="skill__button" type="submit" name="button_telegramm" value="SHOW PROJECT">
+            </li>
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="../static/img/html.png"
+                alt="html"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">Skill info</span>
+              <input class="skill__button" type="submit" name="button_html" value="SHOW PROJECT">
+            </li>
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="../static/img/db.webp"
+                alt="SQL"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">Skill info</span>
+              <input class="skill__button" type="submit" name="button_db" value="SHOW PROJECT">
+            </li>
+          </ul>
+        </form>
+        {% if button_python%}
+          <div class="skills__project project" id="project">
+              <img class="project__img" src="../static/img/python-project.png" alt="project" width="500">
+              <a class="project__link" href="https://github.com/Co3gaTeJ7b/M3L3.git">Открыть на GitHub</a>
+          </div>
+        {% endif %}
+
+        {% if button_telegramm%}
+          <div class="skills__project project" id="project">
+              <img class="project__img" src="../static/img/telegramm-project.png" alt="project" width="500">
+              <a class="project__link" href="https://github.com/Co3gaTeJ7b/M2L2.git">Открыть на GitHub</a>
+          </div>
+        {% endif %}
+        {% if button_telegramm%}
+          <div class="skills__project project" id="project">
+              <img class="project__img" src="../static/img/index-project.png" alt="project" width="500">
+              <a class="project__link" href="https://github.com/Co3gaTeJ7b/M2L4.git">Открыть на GitHub</a>
+          </div>
+        {% endif %}
+        {% if button_telegramm%}
+          <div class="skills__project project" id="project">
+              <img class="project__img" src="../static/img/db-project.png" alt="project" width="500">
+              <a class="project__link" href="https://github.com/Co3gaTeJ7b/M4L3.git">Открыть на GitHub</a>
+          </div>
+        {% endif %}
+      </section>
+          {% block content %}
+    <form action="{{ url_for('submit_form') }}" method="post" class="form">
+      <div class="user">
+        <ui class = "user-info">
+          <li class = user-info_inem>
+      <!-- Секция с формой обратной связи -->
+       <form action="checking_comment.html" method="post" class="form"></form>
+      <section class="main__feedback feedback" id="feedback">
+        <h2 class="feedback__title">FEEDBACK</h2>
+        <form action="" method="POST" class="feedback__form form">
+          <label for="email">
+            <input type="email" class="form__input" name="email" id="email" placeholder="Введите E-mail" required>
+          </label>
+          <label for="text">
+            <textarea name="text" class="form__input" id="text" cols="70" rows="10" required placeholder="Комментарий"></textarea>
+          </label>
+          <button class="form__button" type="submit">ОТПРАВИТЬ</button>
+        </form>
+      </section>
+    </main>
+    {% endblock %}
+    <!-- Подвал для ссылок на соц-сети -->
+     <h4>Ссылки на соцсети где можно со мной связаться</h4>
+      <a href="https://web.telegram.org/a/"><img src="../static/img/telega.png"></a>
+     <a href='https://web.telegram.org/a/'>Telegramm</a>
+
+    <a href="https://web.whatsapp.com/"><img src="../static/img/WhatsApp.png"></a>
+    <a href='https://web.whatsapp.com/'>WhatsApp</a>
+    <h4>Номер: +7 967 289 16 07</h4>
+    <footer>
+
+    </footer>
+  </body>
+</html>
